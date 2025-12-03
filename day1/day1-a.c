@@ -31,16 +31,21 @@ int main() {
 
     FILE *fptr;
     fptr = fopen("day1.txt", "r");
-    char file[10];
+    char line[10];
 
     int zeroCount = 0;
 
     DialNumber position = dial[50];
 
-    while(fgets(file, 10, fptr)) {
+    while(fgets(line, 10, fptr)) {
+        // this needs to be of size 2
+        // position 0 will be a copy from the line
+        // and position one will be the '\0' char
+        // this avoid garbage when doing the strncpy, as it doesn't copy
+        // the ending char '\0'
         char movementString[2];
-        strncpy(movementString, file, 1);
-        char* sizePtr = strtok(file, movementString);
+        strncpy(movementString, line, 1);
+        char* sizePtr = strtok(line, movementString);
         int size = atoi(sizePtr);
         char movement = movementString[0];
         if ('L' == movement) {
